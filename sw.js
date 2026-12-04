@@ -1,5 +1,5 @@
-const CACHE = 'lista-compra-v11';
-const ASSETS = ['./', './index.html', './zxing.min.js', './catalog.js', './manifest.json',
+const CACHE = 'lista-compra-v14';
+const ASSETS = ['./', './index.html', './zxing.min.js', './catalog.js', './qrcode.js', './manifest.json', './fonts/archivo-latin-wdth-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
