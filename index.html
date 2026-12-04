@@ -80,7 +80,7 @@
   .btn.light{background:rgba(255,255,255,.14);color:#fff}
   .btn.wide{width:100%}
   .btn.sm{min-height:44px;font-size:15px}
-  .actions{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin:12px 0 20px}
+  .actions{margin:12px 0 20px}
 
   /* resumen y progreso */
   .caption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 2px 8px;color:var(--ink-2);font-size:14px;font-weight:600}
@@ -202,6 +202,40 @@
 
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+  .share-row{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-bottom:12px}
+  .share-row .btn{padding:0 10px}
+  input[type=radio].chk:disabled{opacity:.4}
+  #list .body{cursor:pointer}
+
+  /* ratón */
+  @media (hover:hover){
+    .btn,.icon-btn,.go,.qty button,.del,.ac button,.sug button,.group li,#tabs button,.pick{transition:background-color .12s,filter .12s,color .12s}
+    .btn:hover,.go:hover{filter:brightness(.95)}
+    .icon-btn:hover,.qty button:hover{background:var(--rail-2)}
+    .del:hover{color:var(--alert);background:var(--rail-2)}
+    .ac button:hover,.sug button:hover{background:var(--spruce-soft)}
+    .group li:hover{background:var(--card-2)}
+    #tabs button:hover{color:var(--spruce)}
+    .chk,select,.pick{cursor:pointer}
+  }
+  /* pantalla ancha: menú lateral, ventanas centradas */
+  @media (min-width:900px){
+    :root{--side:220px}
+    .top{margin-left:var(--side);padding-left:max(24px,calc((100% - 720px)/2 + 16px));padding-right:max(24px,calc((100% - 720px)/2 + 16px))}
+    main{max-width:none;margin-left:var(--side);padding:24px max(24px,calc((100vw - var(--side) - 720px)/2 + 16px)) 60px}
+    #tabs{top:0;right:auto;width:var(--side);flex-direction:column;justify-content:flex-start;gap:4px;padding:20px 12px;border-top:0;border-right:1px solid var(--rail)}
+    #tabs button{flex:none;flex-direction:row;gap:12px;padding:13px 14px;border-radius:12px;font-size:15.5px;text-align:left}
+    #tabs button.on{background:var(--spruce-soft)}
+    #tabs button.on::before{display:none}
+    dialog{margin:auto;border-radius:20px;max-height:90dvh;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+    .sheet{padding:22px 24px 24px}
+    .grab{display:none}
+    #qrCv{max-width:min(380px,52dvh)}
+    #toast{left:calc(50% + var(--side)/2);bottom:28px}
+    #scanner video{object-fit:contain}
+    .sc-bottom{align-self:center;width:min(100%,560px)}
+  }
+
   .two{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25}
   .two small{font-weight:500;color:var(--ink-2);font-size:13px}
   .steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:14px}
@@ -265,8 +299,7 @@
     <div class="ac" id="sugg" role="listbox" hidden></div>
   </div>
   <div class="actions">
-    <button class="btn primary" id="btnScanList" type="button"><svg class="ic"><use href="#i-scan"/></svg>Escanear</button>
-    <button class="btn ghost" id="btnShare" type="button"><svg class="ic"><use href="#i-share"/></svg>Compartir</button>
+    <button class="btn primary wide" id="btnScanList" type="button"><svg class="ic"><use href="#i-scan"/></svg>Escanear</button>
   </div>
   <div class="caption" id="count"></div>
   <div class="meter" id="prog" hidden><i></i></div>
@@ -304,6 +337,10 @@
     <button class="icon-btn outline" id="homeNew" type="button" aria-label="Añadir otra casa"><svg class="ic"><use href="#i-plus"/></svg></button>
   </div>
   <button class="btn primary wide" id="btnScanInv" type="button"><svg class="ic"><use href="#i-scan"/></svg>Escanear y contar</button>
+  <div class="share-row">
+    <button class="btn tonal" id="invShare" type="button"><svg class="ic"><use href="#i-qr"/></svg>Compartir con QR</button>
+    <button class="btn ghost" id="invRecv" type="button"><svg class="ic"><use href="#i-download"/></svg>Recibir</button>
+  </div>
   <div class="composer">
     <form class="field" id="invForm" autocomplete="off">
       <input id="invInput" type="text" placeholder="Añadir sin código (ej. plátanos)" enterkeyhint="done" aria-label="Producto sin código" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="invSugg">
@@ -311,6 +348,7 @@
     </form>
     <div class="ac" id="invSugg" role="listbox" hidden></div>
   </div>
+  <label class="field search" id="invSearch" hidden><svg class="ic lead"><use href="#i-search"/></svg><input id="invFilter" type="search" placeholder="Buscar en este inventario" autocomplete="off" aria-label="Buscar en este inventario"></label>
   <div class="caption" id="invCount"></div>
   <ul class="group" id="invList"></ul>
   <div class="empty" id="invEmpty" hidden>
@@ -378,6 +416,7 @@
   <p class="sub">Tus datos se guardan solo en este móvil. Haz una copia de vez en cuando.</p>
   <div class="stack">
     <button class="btn ghost" id="mHelp" type="button"><svg class="ic"><use href="#i-help"/></svg><span class="two"><b>Cómo funciona</b><small>Qué hace cada pestaña</small></span></button>
+    <button class="btn ghost" id="btnShare" type="button"><svg class="ic"><use href="#i-share"/></svg><span class="two"><b>Compartir lista como texto</b><small>Para WhatsApp, correo o copiar</small></span></button>
     <button class="btn ghost" id="mSend" type="button"><svg class="ic"><use href="#i-qr"/></svg><span class="two"><b>Enviar a otro móvil</b><small>Muestra códigos QR con tus datos</small></span></button>
     <button class="btn ghost" id="mRecv" type="button"><svg class="ic"><use href="#i-scan"/></svg><span class="two"><b>Recibir de otro móvil</b><small>Escanea los QR del otro móvil</small></span></button>
     <button class="btn ghost" id="mExport" type="button"><svg class="ic"><use href="#i-tag"/></svg><span class="two"><b>Exportar mis productos</b><small>Un archivo para pasarlos a otro móvil</small></span></button>
@@ -389,8 +428,12 @@
 </div></dialog>
 
 <dialog id="dlgSend"><div class="sheet"><div class="grab"></div>
-  <h3>Enviar a otro móvil</h3>
+  <h3 id="sendTitle">Enviar a otro móvil</h3>
   <p class="sub" id="sendSub">Elige qué quieres pasar. En el otro móvil abre Opciones y pulsa «Recibir de otro móvil».</p>
+  <div id="invPick" hidden>
+    <label class="pick"><input type="radio" name="invScope" class="chk" id="scopeOne" checked><span id="scopeOneT"></span></label>
+    <label class="pick"><input type="radio" name="invScope" class="chk" id="scopeAll"><span id="scopeAllT"></span></label>
+  </div>
   <div id="sendPick">
     <label class="pick"><input type="checkbox" class="chk" id="sendList" checked><span id="sendListT"></span></label>
     <label class="pick"><input type="checkbox" class="chk" id="sendProd" checked><span id="sendProdT"></span></label>
@@ -435,6 +478,7 @@
   const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const svgi = (id, cls = 'ic') => { const NS = 'http://www.w3.org/2000/svg', v = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use'); v.setAttribute('class', cls); u.setAttribute('href', '#' + id); v.append(u); return v; };
   const plural = (n, a, b) => n === 1 ? a : b;
+  const desk = matchMedia('(hover: hover) and (pointer: fine)');
   const googleUrl = c => 'https://www.google.com/search?q=' + encodeURIComponent(c);
 
   /* ---------- Datos ---------- */
@@ -457,10 +501,10 @@
 
   /* ---------- Avisos y diálogos ---------- */
   let toastT;
-  function toast(msg, undo){
+  function toast(msg, undo, label = 'Deshacer'){
     const t = $('#toast'); t.textContent = msg;
     if (undo){
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Deshacer';
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
       b.onclick = () => { t.classList.remove('on', 'act'); undo(); };
       t.append(b);
     }
@@ -610,6 +654,7 @@
       chk.onchange = () => { it.done = chk.checked; saveList(); renderList(); };
       const body = document.createElement('div'); body.className = 'body';
       const nm = document.createElement('div'); nm.className = 'name'; nm.textContent = it.name; body.append(nm);
+      body.onclick = () => chk.click();
       if (it.auto){
         const home = inv.homes.find(x => x.id === it.home);
         const m = document.createElement('div'); m.className = 'meta';
@@ -713,6 +758,7 @@
     }
   }
   $('#btnShare').onclick = async () => {
+    $('#dlgMenu').close();
     if (!items.length) return toast('La lista está vacía');
     const text = fmtList();
     if (navigator.share){
@@ -767,9 +813,12 @@
     const ul = $('#invList'); ul.textContent = '';
     const entries = Object.entries(curItems()).sort((a, b) => a[1].name.localeCompare(b[1].name, 'es'));
     $('#invEmpty').hidden = entries.length > 0;
+    $('#invSearch').hidden = entries.length < 6;
+    const fk = entries.length < 6 ? '' : norm($('#invFilter').value.trim());
+    const shown = entries.filter(([k, v]) => !fk || norm(v.name).includes(fk) || k.includes(fk));
     const units = entries.reduce((s, [, v]) => s + v.qty, 0);
     $('#invCount').textContent = entries.length ? `${entries.length} ${plural(entries.length, 'producto', 'productos')}, ${units} ${plural(units, 'unidad', 'unidades')} en total` : '';
-    for (const [key, it] of entries){
+    for (const [key, it] of shown){
       const li = document.createElement('li'); if (it.qty === 0) li.className = 'zero';
       const body = document.createElement('div'); body.className = 'body';
       const nm = document.createElement('div'); nm.className = 'name'; nm.textContent = it.name; body.append(nm);
@@ -808,7 +857,8 @@
       li.append(body, q); ul.append(li);
     }
   }
-  $('#homeSel').onchange = e => { inv.cur = e.target.value; saveInv(); renderInv(); };
+  $('#invFilter').addEventListener('input', renderInv);
+  $('#homeSel').onchange = e => { $('#invFilter').value = ''; inv.cur = e.target.value; saveInv(); renderInv(); };
   $('#homeNew').onclick = async () => {
     const n = await askName({ title: 'Nueva casa', text: 'Tendrá su propio inventario, separado de las demás.', ok: 'Crear' });
     if (n && n !== DEL){ const id = 'h' + uid(); inv.homes.push({ id, name: n }); inv.items[id] = {}; inv.cur = id; saveInv(); renderInv(); }
@@ -978,13 +1028,14 @@
     if (mode === 'recv') recv = { id: '', n: 0, z: 1, parts: {} };
     $('#scanner').classList.add('on'); setMsg('Iniciando cámara…');
     lastCode = ''; lastSeen = 0; paused = false;
+    if (desk.matches && mode !== 'recv') setTimeout(() => $('#manualCode').focus(), 60);   // teclado o lector USB
     if (!window.isSecureContext){ setMsg('La cámara solo funciona con https://. Mientras, escribe el código a mano.'); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ setMsg('La cámara no está disponible aquí. Escribe el código a mano.'); return; }
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
     } catch (e){
       setMsg((e && e.name === 'NotAllowedError')
-        ? 'Permiso de cámara denegado. Actívalo en Ajustes → Apps → Lista de la compra → Permisos → Cámara. Mientras, escribe el código a mano.'
+        ? (desk.matches ? 'Permiso de cámara denegado. Actívalo en el icono junto a la dirección de la página.' : 'Permiso de cámara denegado. Actívalo en los permisos de la app o del navegador.') + (scanMode === 'recv' ? '' : ' Mientras, escribe el código a mano.')
         : 'No se pudo abrir la cámara (' + (e && e.name || 'error') + '). Escribe el código a mano.');
       return;
     }
@@ -1099,9 +1150,27 @@
     const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.fillStyle = '#000';
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect((k + pad) * sc, (r + pad) * sc, sc, sc);
   }
-  let qrTimer = null;
-  function stopQr(){ clearInterval(qrTimer); qrTimer = null; $('#sendQr').hidden = true; $('#sendPick').hidden = false; $('#sendGo').hidden = false; $('#sendSub').hidden = false; }
+  let qrTimer = null, invMode = false, sendRun = 0;
+  function stopQr(){ sendRun++; clearInterval(qrTimer); qrTimer = null; $('#sendQr').hidden = true; $('#sendPick').hidden = invMode; $('#invPick').hidden = !invMode; $('#sendGo').hidden = false; $('#sendSub').hidden = false; }
+  function openSendInv(){
+    const count = h => Object.keys(inv.items[h.id] || {}).length;
+    const total = inv.homes.reduce((s, h) => s + count(h), 0);
+    if (!total) return toast('El inventario está vacío');
+    invMode = true;
+    $('#sendTitle').textContent = 'Compartir inventario';
+    $('#sendSub').textContent = 'En el otro dispositivo abre Inventario y pulsa «Recibir».';
+    $('#scopeOneT').textContent = `Solo «${curHome().name}» (${count(curHome())})`;
+    $('#scopeAllT').textContent = `Todas las casas (${total})`;
+    $('#scopeOne').disabled = !count(curHome());
+    $('#scopeOne').checked = !!count(curHome()); $('#scopeAll').checked = !count(curHome());
+    $('#scopeAll').closest('label').hidden = inv.homes.length < 2;
+    if (inv.homes.length < 2) $('#scopeOne').checked = true;
+    stopQr(); $('#dlgSend').showModal();
+  }
   function openSend(){
+    invMode = false;
+    $('#sendTitle').textContent = 'Enviar a otro móvil';
+    $('#sendSub').textContent = 'Elige qué quieres pasar. En el otro móvil abre Opciones y pulsa «Recibir de otro móvil».';
     const mine = items.filter(i => !i.auto).length, np = Object.keys(known).length;
     const ni = inv.homes.reduce((s, h) => s + Object.keys(inv.items[h.id] || {}).length, 0);
     $('#sendListT').textContent = `Lista de la compra (${mine})`; $('#sendProdT').textContent = `Productos guardados (${np})`; $('#sendInvT').textContent = `Inventarios, ${inv.homes.length} ${plural(inv.homes.length, 'casa', 'casas')} (${ni})`;
@@ -1109,14 +1178,22 @@
   }
   $('#sendGo').onclick = async () => {
     const data = {};
-    if ($('#sendList').checked) data.list = items.filter(i => !i.auto);
-    if ($('#sendProd').checked) data.products = known;
-    if ($('#sendInv').checked) data.inventory = inv;
+    if (invMode){
+      if ($('#scopeAll').checked) data.inventory = inv;
+      else data.home = { name: curHome().name, items: curItems() };
+    } else {
+      if ($('#sendList').checked) data.list = items.filter(i => !i.auto);
+      if ($('#sendProd').checked) data.products = known;
+      if ($('#sendInv').checked) data.inventory = inv;
+    }
     if (!Object.keys(data).length) return toast('Elige qué enviar');
-    const { z, text } = await pack(data), n = Math.ceil(text.length / CH), id = uid().slice(-4);
+    const run = ++sendRun;
+    const { z, text } = await pack(data);
+    if (run !== sendRun) return;
+    const n = Math.ceil(text.length / CH), id = uid().slice(-4);
     if (n > 60){ toast('Son demasiados datos para QR. Usa la copia de seguridad.'); return; }
     const frames = []; for (let i = 0; i < n; i++) frames.push(`LC1.${z}.${id}.${i + 1}.${n}.` + text.slice(i * CH, (i + 1) * CH));
-    $('#sendPick').hidden = true; $('#sendGo').hidden = true; $('#sendSub').hidden = true; $('#sendQr').hidden = false;
+    $('#sendPick').hidden = true; $('#invPick').hidden = true; $('#sendGo').hidden = true; $('#sendSub').hidden = true; $('#sendQr').hidden = false;
     let f = 0;
     const show = () => { drawQr(frames[f]); $('#qrStat').textContent = n > 1 ? `Parte ${f + 1} de ${n}. Se repiten solas hasta que el otro móvil las tenga todas.` : 'Escanéalo con el otro móvil.'; f = (f + 1) % n; };
     show(); clearInterval(qrTimer); if (n > 1) qrTimer = setInterval(show, 1100);
@@ -1140,12 +1217,23 @@
     if (Array.isArray(d.list)) bits.push(d.list.length + ' en la lista');
     if (d.products && typeof d.products === 'object') bits.push(Object.keys(d.products).length + ' productos');
     if (d.inventory && Array.isArray(d.inventory.homes)) bits.push(d.inventory.homes.length + ' ' + plural(d.inventory.homes.length, 'casa', 'casas') + ' con inventario');
+    const one = d.home && typeof d.home.name === 'string' && d.home.items && typeof d.home.items === 'object' ? d.home : null;
+    if (one){ const n = Object.keys(one.items).length; bits.push('Inventario de «' + one.name + '»: ' + n + ' ' + plural(n, 'producto', 'productos')); }
     if (!bits.length){ toast('No hay datos en ese envío'); return; }
     const r = await askAction('Datos recibidos', bits.join(', ') + '. ¿Qué hago con ellos?', [
       { label: 'Sumarlos a lo que ya tengo', icon: 'i-plus', cls: '' },
       { label: 'Sustituir lo mío por esto', icon: 'i-download', cls: 'danger' }
     ]);
     if (r < 0) return;
+    const sn = snap();
+    if (one){
+      let mine = inv.homes.find(x => norm(x.name) === norm(one.name));
+      if (!mine){ mine = { id: 'h' + uid(), name: one.name }; inv.homes.push(mine); inv.items[mine.id] = {}; }
+      const clean = {};
+      for (const [k, v] of Object.entries(one.items)) if (v && typeof v.name === 'string') clean[k] = { name: v.name, qty: Math.max(0, +v.qty || 0), meta: Math.max(0, +v.meta || 0) };
+      inv.items[mine.id] = r === 1 ? clean : Object.assign(inv.items[mine.id], clean);   // sustituir solo afecta a esa casa
+      inv.cur = mine.id;
+    }
     if (Array.isArray(d.list)){
       const inc = d.list.filter(i => i && i.name && !i.auto).map(i => ({ id: uid(), name: String(i.name), qty: Math.max(1, +i.qty || 1), done: !!i.done, code: i.code || '' }));
       if (r === 1) items = items.filter(i => i.auto).concat(inc);
@@ -1163,8 +1251,10 @@
         Object.assign(inv.items[mine.id], (d.inventory.items || {})[h.id] || {});
       }
     }
-    saveList(); saveKnown(); saveInv(); showTab(curTab()); toast('Datos recibidos');
+    saveList(); saveKnown(); saveInv(); showTab(curTab()); toast('Datos recibidos', () => restore(sn));
   }
+  $('#invShare').onclick = openSendInv;
+  $('#invRecv').onclick = () => openScanner('recv');
   $('#mSend').onclick = () => { menu.close(); openSend(); };
   $('#mRecv').onclick = () => { menu.close(); openScanner('recv'); };
   $('#btnMore').onclick = () => menu.showModal();
@@ -1245,8 +1335,25 @@
     schedSync();
   });
 
+  /* ---------- Ordenador: clic fuera cierra, atajos de teclado ---------- */
+  document.querySelectorAll('dialog').forEach(d => {
+    let outside = false;
+    const isOut = e => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom); };
+    d.addEventListener('pointerdown', e => { outside = isOut(e); });
+    d.addEventListener('click', e => { if (outside && isOut(e)) closeOv(d); outside = false; });
+  });
+  document.addEventListener('keydown', e => {
+    if ($('#scanner').classList.contains('on')){ if (e.key === 'Escape' && !document.querySelector('dialog[open]')){ e.preventDefault(); closeScanner(); } return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || e.target.matches('input:not([type=checkbox]),textarea,select')) return;
+    if (['1', '2', '3'].includes(e.key)) showTab(TABS[+e.key - 1]);
+    else if (e.key === '/'){ e.preventDefault(); $({ list: '#addInput', prod: '#pFilter', inv: '#invInput' }[curTab()]).focus(); }
+  });
+  if (desk.matches) document.querySelector('#dlgMenu .sub').textContent = 'Tus datos se guardan solo en este navegador. Haz una copia de vez en cuando. Atajos: 1, 2 y 3 cambian de pestaña, / para escribir, Esc cierra.';
+
   /* ---------- Arranque ---------- */
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) toast('Hay una versión nueva', () => location.reload(), 'Actualizar'); });
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   let t0 = 'list'; try { t0 = localStorage.getItem(LS.tab) || 'list'; } catch {}
