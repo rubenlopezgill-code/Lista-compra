@@ -207,6 +207,31 @@
   input[type=radio].chk:disabled{opacity:.4}
   #list .body{cursor:pointer}
 
+  /* colores por casa y por tienda */
+  .dot{display:inline-block;flex:none;width:11px;height:11px;margin-right:6px;border-radius:50%;background:var(--c,var(--rail));vertical-align:-1px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.14)}
+  .name .dot{width:14px;height:14px;margin-right:10px;vertical-align:-2px}
+  .stack .btn .dot{margin:0}
+  .group li.cl{box-shadow:inset 5px 0 0 var(--c)}
+  .group li.hd{min-height:0;padding:9px 14px;gap:0;background:var(--card-2);color:var(--ink-2);font-size:13.5px;font-weight:800;cursor:default;box-shadow:inset 5px 0 0 var(--c,var(--rail))}
+  .group li.hd small{margin-left:auto;color:var(--ink-3);font-size:13px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border:1.5px solid var(--c,var(--rail));border-radius:999px;background:transparent;color:var(--ink);font-size:13.5px;font-weight:700}
+  .chip:not(.none){background:color-mix(in srgb,var(--c) 14%,transparent)}
+  .chip .dot{margin-right:7px}
+  .chip.none{border-style:dashed;color:var(--ink-3);font-weight:600}
+  .chip.none .ic{width:14px;height:14px;margin-right:5px}
+  .select .hdot{position:absolute;left:16px;top:50%;width:14px;height:14px;margin:-7px 0 0;pointer-events:none}
+  .select.has select{padding-left:40px}
+  #invList{border-top:5px solid var(--c,var(--rail))}
+  .colors{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 14px}
+  .sw{position:relative;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.16)}
+  .sw.on{outline:3px solid var(--ink);outline-offset:2px}
+  .sw.custom{overflow:hidden;background:conic-gradient(#e2554d,#ee8a1c,#e2b400,#2e9e6b,#17a2b8,#2f7de1,#8a55d6,#e0559b,#e2554d)}
+  .sw.custom.on{background:var(--c)}
+  .sw.custom input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;cursor:pointer}
+  #dlgStores .caption{margin-top:6px}
+  #dlgStores .btn.wide{margin:12px 0 8px}
+
   /* ratón */
   @media (hover:hover){
     .btn,.icon-btn,.go,.qty button,.del,.ac button,.sug button,.group li,#tabs button,.pick{transition:background-color .12s,filter .12s,color .12s}
@@ -273,6 +298,7 @@
     <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 17.2v.1"/></symbol>
     <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.1M14.5 20.5h.1M17.5 20.5h3v-3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5M10 20v-4.5h4V20"/></symbol>
     <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/></symbol>
   </defs>
 </svg>
@@ -332,7 +358,7 @@
 <!-- ============ INVENTARIO ============ -->
 <main id="tab-inv" hidden>
   <div class="homes">
-    <label class="select"><select id="homeSel" aria-label="Casa"></select><svg class="ic"><use href="#i-chev-d"/></svg></label>
+    <label class="select has"><span class="dot hdot" id="homeDot"></span><select id="homeSel" aria-label="Casa"></select><svg class="ic"><use href="#i-chev-d"/></svg></label>
     <button class="icon-btn outline" id="homeEdit" type="button" aria-label="Renombrar o borrar esta casa"><svg class="ic"><use href="#i-pencil"/></svg></button>
     <button class="icon-btn outline" id="homeNew" type="button" aria-label="Añadir otra casa"><svg class="ic"><use href="#i-plus"/></svg></button>
   </div>
@@ -391,6 +417,7 @@
   <h3 id="dlgTitle"></h3>
   <p class="sub" id="dlgText"></p>
   <input id="dlgInput" type="text" autocomplete="off">
+  <div class="colors" id="dlgColors" role="group" aria-label="Color" hidden></div>
   <div class="rowtools" id="dlgTools" hidden>
     <button class="btn tonal" id="dlgType" type="button"><svg class="ic"><use href="#i-tag"/></svg>Elegir tipo</button>
     <button class="btn ghost" id="dlgFind" type="button"><svg class="ic"><use href="#i-search"/></svg>Buscar</button>
@@ -416,6 +443,7 @@
   <p class="sub">Tus datos se guardan solo en este móvil. Haz una copia de vez en cuando.</p>
   <div class="stack">
     <button class="btn ghost" id="mHelp" type="button"><svg class="ic"><use href="#i-help"/></svg><span class="two"><b>Cómo funciona</b><small>Qué hace cada pestaña</small></span></button>
+    <button class="btn ghost" id="mColors" type="button"><svg class="ic"><use href="#i-store"/></svg><span class="two"><b>Casas y tiendas</b><small>Elige el color de cada una</small></span></button>
     <button class="btn ghost" id="btnShare" type="button"><svg class="ic"><use href="#i-share"/></svg><span class="two"><b>Compartir lista como texto</b><small>Para WhatsApp, correo o copiar</small></span></button>
     <button class="btn ghost" id="mSend" type="button"><svg class="ic"><use href="#i-qr"/></svg><span class="two"><b>Enviar a otro móvil</b><small>Muestra códigos QR con tus datos</small></span></button>
     <button class="btn ghost" id="mRecv" type="button"><svg class="ic"><use href="#i-scan"/></svg><span class="two"><b>Recibir de otro móvil</b><small>Escanea los QR del otro móvil</small></span></button>
@@ -425,6 +453,18 @@
     <button class="btn ghost" id="mDb" type="button"><svg class="ic"><use href="#i-db"/></svg><span class="two"><b>Cargar base de productos</b><small>Para reconocer más códigos sin internet</small></span></button>
     <button class="btn close" id="mClose" type="button">Cerrar</button>
   </div>
+</div></dialog>
+
+<dialog id="dlgStores"><div class="sheet"><div class="grab"></div>
+  <h3>Casas y tiendas</h3>
+  <p class="sub">Cada casa y cada tienda tiene su color. Toca una para cambiar su nombre o su color. En la Lista y en el Inventario, el botón «Tienda» de cada producto sirve para asignarle una.</p>
+  <div class="caption"><b>Casas</b></div>
+  <ul class="group" id="stHomes"></ul>
+  <div class="caption" style="margin-top:16px"><b>Tiendas</b></div>
+  <ul class="group" id="stList"></ul>
+  <p class="note" id="stEmpty" hidden>Aún no hay tiendas. Añade la primera.</p>
+  <button class="btn tonal wide" id="stNew" type="button"><svg class="ic"><use href="#i-plus"/></svg>Añadir tienda</button>
+  <button class="btn close wide" id="stClose" type="button" style="background:var(--card-2);color:var(--ink-2)">Cerrar</button>
 </div></dialog>
 
 <dialog id="dlgSend"><div class="sheet"><div class="grab"></div>
@@ -451,11 +491,12 @@
 
 <dialog id="dlgHelp"><div class="sheet"><div class="grab"></div>
   <h3>Cómo funciona</h3>
-  <p class="sub">Tres pestañas, cada una con un trabajo.</p>
+  <p class="sub">Tres pestañas, cada una con un trabajo, y colores para no liarte.</p>
   <ol class="steps">
     <li><svg class="ic"><use href="#i-cart"/></svg><div><b>Lista</b><span>Tu lista de la compra. Escribe un producto o escanea su código, y márcalo cuando lo metas al carro.</span></div></li>
     <li><svg class="ic"><use href="#i-tag"/></svg><div><b>Productos</b><span>Escanea un producto una vez y la app recordará su nombre. Si no lo conoce, eliges el tipo y añades la marca.</span></div></li>
     <li><svg class="ic"><use href="#i-home"/></svg><div><b>Inventario</b><span>Cuenta lo que tienes en cada casa escaneando. Si fijas una meta (cuántos quieres tener siempre), lo que falte se añade solo a la Lista.</span></div></li>
+    <li><svg class="ic"><use href="#i-store"/></svg><div><b>Colores</b><span>Cada casa y cada tienda tiene su color. Toca «Tienda» en un producto para asignarle una; la Lista se agrupa por tienda. Los colores se cambian en Opciones, «Casas y tiendas».</span></div></li>
   </ol>
   <button class="btn primary wide" id="helpOk" type="button">Entendido</button>
 </div></dialog>
@@ -471,7 +512,7 @@
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
-  const LS = { list: 'lista-compra-v1', known: 'lista-compra-barcodes-v1', inv: 'lista-compra-inv-v1', tab: 'lista-compra-tab' };
+  const LS = { list: 'lista-compra-v1', known: 'lista-compra-barcodes-v1', inv: 'lista-compra-inv-v1', tab: 'lista-compra-tab', stores: 'lista-compra-stores-v1' };
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
   const put = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch {} };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -485,16 +526,32 @@
   let items = load(LS.list, []);            // lista de la compra
   let known = load(LS.known, {});           // productos guardados: código -> nombre
   let inv = load(LS.inv, null);             // inventario por casas
+  // Colores: cada casa y cada tienda lleva el suyo, que se puede cambiar a mano
+  const PAL = [['Verde', '#2e9e6b'], ['Azul', '#2f7de1'], ['Rojo', '#d6453d'], ['Naranja', '#ee8a1c'], ['Amarillo', '#e2b400'], ['Morado', '#8a55d6'], ['Rosa', '#e0559b'], ['Turquesa', '#17a2b8'], ['Marrón', '#8b6a4f'], ['Gris', '#6b7a74']];
+  const clr = (c, d) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : d;
+  let stores = load(LS.stores, null);       // tiendas: [{id, name, color}]
+  const storeById = id => stores.find(s => s.id === id);
+  function fixStores(){
+    if (!Array.isArray(stores)) stores = [{ id: 's1', name: 'Árbol', color: PAL[0][1] }, { id: 's2', name: 'Dia', color: PAL[2][1] }, { id: 's3', name: 'Alteza', color: PAL[1][1] }];
+    const seen = new Set();
+    stores = stores.filter(s => s && typeof s.id === 'string' && typeof s.name === 'string' && s.name.trim() && !seen.has(s.id) && seen.add(s.id))
+      .map((s, i) => ({ id: s.id, name: s.name.trim(), color: clr(s.color, PAL[i % PAL.length][1]) }));
+  }
   function fixInv(){
+    fixStores();
     if (!inv || !Array.isArray(inv.homes) || !inv.homes.length)
       inv = { homes: [{ id: 'h1', name: 'Mi casa' }, { id: 'h2', name: 'Otra casa' }], cur: 'h1', items: { h1: {}, h2: {} } };
     inv.items = inv.items || {};
-    inv.homes.forEach(h => { inv.items[h.id] = inv.items[h.id] || {}; });
+    inv.homes.forEach((h, i) => { inv.items[h.id] = inv.items[h.id] || {}; h.color = clr(h.color, PAL[(5 + i) % PAL.length][1]); });
     if (!inv.homes.some(h => h.id === inv.cur)) inv.cur = inv.homes[0].id;
+    const ok = new Set(stores.map(s => s.id));   // quita tiendas que ya no existen
+    for (const m of Object.values(inv.items)) for (const it of Object.values(m)) if (it && it.store && !ok.has(it.store)) delete it.store;
+    for (const i of items) if (i.store && !ok.has(i.store)) delete i.store;
   }
   fixInv();
   const saveList = () => put(LS.list, items);
   const saveKnown = () => put(LS.known, known);
+  const saveStores = () => put(LS.stores, stores);
   const saveInv = () => { put(LS.inv, inv); syncAuto(); };
   const curHome = () => inv.homes.find(h => h.id === inv.cur);
   const curItems = () => inv.items[inv.cur];
@@ -513,14 +570,30 @@
     t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on', 'act'), undo ? 7000 : 2400);
   }
   // Deshacer: foto de tus datos antes de borrar algo
-  const snap = () => JSON.stringify({ items, known, inv });
+  const snap = () => JSON.stringify({ items, known, inv, stores });
   function restore(sn){
-    const d = JSON.parse(sn); items = d.items; known = d.known; inv = d.inv; fixInv();
-    saveList(); saveKnown(); saveInv(); showTab(curTab()); toast('Deshecho');
+    const d = JSON.parse(sn); items = d.items; known = d.known; inv = d.inv; if (Array.isArray(d.stores)) stores = d.stores; fixInv();
+    saveList(); saveKnown(); saveStores(); saveInv(); showTab(curTab()); toast('Deshecho');
   }
   const DEL = {};
-  function askName({ title, text = '', value = '', ok = 'Guardar', web = '', del = '', suggest = false, numeric = false }){
+    // Selector de color: círculos de la paleta y uno «otro color» (el color elegido queda en askName.color)
+  function drawColors(box, cur, onPick){
+    box.textContent = '';
+    PAL.forEach(([n, c]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (c === cur ? ' on' : ''); b.style.setProperty('--c', c);
+      b.setAttribute('aria-label', n); b.title = n; b.setAttribute('aria-pressed', c === cur ? 'true' : 'false');
+      b.onclick = () => { onPick(c); drawColors(box, c, onPick); };
+      box.append(b);
+    });
+    const custom = !PAL.some(p => p[1] === cur);
+    const l = document.createElement('label'); l.className = 'sw custom' + (custom ? ' on' : ''); l.title = 'Otro color'; if (custom) l.style.setProperty('--c', cur);
+    const i = document.createElement('input'); i.type = 'color'; i.value = cur; i.setAttribute('aria-label', 'Otro color');
+    i.oninput = () => { onPick(i.value); box.querySelectorAll('.sw.on').forEach(x => x.classList.remove('on')); l.classList.add('on'); l.style.setProperty('--c', i.value); };
+    l.append(i); box.append(l);
+  }
+  function askName({ title, text = '', value = '', ok = 'Guardar', web = '', del = '', suggest = false, numeric = false, color = '' }){
     return new Promise(res => {
+      let col = color; const cb = $('#dlgColors'); cb.hidden = !color; if (color) drawColors(cb, col, c => { col = c; });
       const d = $('#dlgName'); $('#dlgTitle').textContent = title; $('#dlgText').textContent = text;
       const inp = $('#dlgInput'); inp.value = value; inp.inputMode = numeric ? 'numeric' : 'text'; $('#dlgOk').textContent = ok;
       const wb = $('#dlgWeb'); wb.hidden = !web; wb.onclick = () => window.open(web, '_blank');
@@ -564,7 +637,7 @@
         sug.scrollTop = 0;
       }
       $('#dlgType').onclick = showCats;
-      const done = v => { token++; clearTimeout(timer); if (d.open) d.close(); res(v); };
+      const done = v => { token++; clearTimeout(timer); askName.color = col; if (d.open) d.close(); res(v); };
       $('#dlgOk').onclick = () => done(inp.value.trim());
       $('#dlgCancel').onclick = () => done(null);
       db.onclick = () => done(DEL);
@@ -583,6 +656,7 @@
         const b = document.createElement('button'); b.type = 'button';
         b.className = 'btn ' + (a.cls === 'danger' ? 'danger' : a.cls === '' ? 'tonal' : 'ghost');
         if (a.icon) b.append(svgi(a.icon));
+        if (a.color){ const dt = document.createElement('span'); dt.className = 'dot'; dt.style.setProperty('--c', a.color); b.append(dt); }
         b.append(document.createTextNode(a.label));
         b.onclick = () => done(i); box.append(b);
       });
@@ -604,6 +678,77 @@
   }
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
   const curTab = () => TABS.find(t => !$('#tab-' + t).hidden) || 'list';
+
+  /* =====================================================
+     TIENDAS Y COLORES
+     ===================================================== */
+  // La tienda de un producto automático vive en su ficha del inventario; la de uno manual, en la propia lista
+  const invOf = it => (inv.items[it.home] || {})[it.key];
+  const storeOf = it => storeById(it.auto ? (invOf(it) || {}).store : it.store);
+  function setStore(it, id){
+    const t = it.auto ? invOf(it) : it; if (!t) return;
+    if (id) t.store = id; else delete t.store;
+    if (it.auto) saveInv(); else saveList();
+  }
+  async function pickStore(curId){
+    const acts = stores.map(s => ({ label: s.name + (s.id === curId ? '  ✓' : ''), color: s.color }));
+    acts.push({ label: 'Sin tienda', icon: 'i-x' }, { label: 'Editar tiendas y colores', icon: 'i-pencil' });
+    const r = await askAction('Tienda', 'Elige dónde lo vas a comprar.', acts);
+    if (r < 0) return undefined;
+    if (r < stores.length) return stores[r].id;
+    if (r === stores.length) return '';
+    openStores(); return undefined;
+  }
+  function storeChip(cur, onPick){
+    const b = document.createElement('button'); b.type = 'button';
+    if (cur){
+      b.className = 'chip'; b.style.setProperty('--c', cur.color);
+      const dt = document.createElement('span'); dt.className = 'dot'; b.append(dt, document.createTextNode(cur.name));
+      b.setAttribute('aria-label', 'Tienda: ' + cur.name + '. Cambiar');
+    } else { b.className = 'chip none'; b.append(svgi('i-store'), document.createTextNode('Tienda')); b.setAttribute('aria-label', 'Elegir tienda'); }
+    b.onclick = async e => { e.stopPropagation(); const id = await pickStore(cur && cur.id); if (id !== undefined) onPick(id); };
+    return b;
+  }
+  function refresh(){ renderList(); renderInv(); if ($('#dlgStores').open) renderSt(); }
+  async function editStore(s){
+    const v = await askName({ title: s ? 'Tienda' : 'Nueva tienda', text: s ? '' : 'Elige un nombre y un color para reconocerla de un vistazo.', value: s ? s.name : '', ok: s ? 'Guardar' : 'Añadir',
+      color: s ? s.color : PAL[stores.length % PAL.length][1], del: s ? 'Borrar esta tienda' : '' });
+    const c = clr(askName.color, PAL[0][1]);
+    if (v === DEL){
+      const sn = snap(); stores = stores.filter(x => x.id !== s.id); fixInv(); saveStores(); saveList(); saveInv(); $('#dlgStores').close(); refresh(); toast('Tienda borrada', () => restore(sn));
+    } else if (v){
+      if (s){ s.name = v; s.color = c; } else stores.push({ id: 's' + uid(), name: v, color: c });
+      saveStores(); refresh();
+    }
+  }
+  async function editHome(h){
+    const v = await askName({ title: 'Casa', value: h.name, ok: 'Guardar', color: h.color, del: inv.homes.length > 1 ? 'Borrar esta casa y su inventario' : '' });
+    const c = clr(askName.color, h.color);
+    if (v === DEL){
+      if (confirm('¿Borrar «' + h.name + '» y todo su inventario?')){
+        const sn = snap(); toast('Casa borrada', () => restore(sn));
+        inv.homes = inv.homes.filter(x => x.id !== h.id); delete inv.items[h.id]; fixInv(); saveInv(); $('#dlgStores').close(); refresh();
+      }
+    } else if (v){ h.name = v; h.color = c; saveInv(); refresh(); }
+  }
+  function renderSt(){
+    const mk = (ul, arr, fn) => {
+      ul.textContent = '';
+      for (const x of arr){
+        const li = document.createElement('li'); li.style.cursor = 'pointer';
+        const body = document.createElement('div'); body.className = 'body';
+        const nm = document.createElement('div'); nm.className = 'name';
+        const dt = document.createElement('span'); dt.className = 'dot'; dt.style.setProperty('--c', x.color); nm.append(dt, document.createTextNode(x.name)); body.append(nm);
+        const chev = svgi('i-chev-r'); chev.classList.add('dim');
+        li.onclick = () => fn(x); li.append(body, chev); ul.append(li);
+      }
+    };
+    mk($('#stHomes'), inv.homes, editHome); mk($('#stList'), stores, editStore);
+    $('#stEmpty').hidden = stores.length > 0;
+  }
+  function openStores(){ renderSt(); $('#dlgStores').showModal(); }
+  $('#stNew').onclick = () => editStore(null);
+  $('#stClose').onclick = () => $('#dlgStores').close();
 
   /* =====================================================
      LISTA DE LA COMPRA
@@ -645,9 +790,23 @@
   }
   function renderList(){
     const ul = $('#list'); ul.textContent = '';
-    const sorted = [...items.filter(i => !i.done), ...items.filter(i => i.done)];
+    // Lo pendiente se agrupa por tienda (si alguna tiene tienda); lo marcado va al final
+    const pend = items.filter(i => !i.done), dn = items.filter(i => i.done), sorted = [];
+    if (pend.some(i => storeOf(i))){
+      const by = new Map(stores.map(s => [s.id, []])), none = [];
+      for (const i of pend){ const s = storeOf(i); (s ? by.get(s.id) : none).push(i); }
+      for (const s of stores){ const b = by.get(s.id); if (b.length) sorted.push({ hd: s, n: b.length }, ...b); }
+      if (none.length) sorted.push({ hd: null, n: none.length }, ...none);
+    } else sorted.push(...pend);
+    sorted.push(...dn);
     const multi = inv.homes.length > 1;
     for (const it of sorted){
+      if (it.hd !== undefined){
+        const h = document.createElement('li'); h.className = 'hd';
+        if (it.hd){ h.style.setProperty('--c', it.hd.color); const dt = document.createElement('span'); dt.className = 'dot'; h.append(dt, document.createTextNode(it.hd.name)); }
+        else h.append(document.createTextNode('Sin tienda'));
+        const n = document.createElement('small'); n.textContent = it.n; h.append(n); ul.append(h); continue;
+      }
       const li = document.createElement('li'); if (it.done) li.className = 'done';
       const chk = document.createElement('input'); chk.type = 'checkbox'; chk.className = 'chk'; chk.checked = it.done;
       chk.setAttribute('aria-label', 'Marcar ' + it.name);
@@ -658,11 +817,14 @@
       if (it.auto){
         const home = inv.homes.find(x => x.id === it.home);
         const m = document.createElement('div'); m.className = 'meta';
-        m.textContent = (multi && home ? home.name + ': tienes ' : 'Tienes ') + it.have + ' de ' + it.meta;
+        if (multi && home){ li.classList.add('cl'); li.style.setProperty('--c', home.color); const dt = document.createElement('span'); dt.className = 'dot'; dt.style.setProperty('--c', home.color); m.append(dt); }
+        m.append(document.createTextNode((multi && home ? home.name + ': tienes ' : 'Tienes ') + it.have + ' de ' + it.meta));
         body.append(m);
+        if (!it.done){ const ch = document.createElement('div'); ch.className = 'chips'; ch.append(storeChip(storeOf(it), id => { setStore(it, id); renderList(); })); body.append(ch); }
         const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'Faltan ' + it.qty;
         li.append(chk, body, tag);
       } else {
+        if (!it.done){ const ch = document.createElement('div'); ch.className = 'chips'; ch.append(storeChip(storeOf(it), id => { setStore(it, id); renderList(); })); body.append(ch); }
         const q = document.createElement('div'); q.className = 'qty';
         const minus = document.createElement('button'); minus.textContent = '−'; minus.setAttribute('aria-label', 'Menos');
         const num = document.createElement('span'); num.textContent = it.qty;
@@ -676,7 +838,7 @@
       }
       ul.append(li);
     }
-    const pending = items.filter(i => !i.done).length, done = items.length - pending;
+    const pending = pend.length, done = dn.length;
     $('#empty').hidden = items.length > 0;
     $('#count').textContent = items.length ? `${pending} por comprar` + (done ? `, ${done} en el carro` : '') : '';
     const pr = $('#prog'); pr.hidden = !items.length; pr.firstElementChild.style.width = items.length ? Math.round(done / items.length * 100) + '%' : '0';
@@ -807,6 +969,7 @@
     const s = $('#homeSel'); s.textContent = '';
     inv.homes.forEach(h => { const o = document.createElement('option'); o.value = h.id; o.textContent = h.name; s.append(o); });
     s.value = inv.cur;
+    $('#homeDot').style.setProperty('--c', curHome().color); $('#invList').style.setProperty('--c', curHome().color);
   }
   function renderInv(){
     renderHomes();
@@ -828,6 +991,9 @@
         if (it.meta > 0){ const x = document.createElement('span'); if (it.qty > 0 && it.qty < it.meta) x.className = 'low'; x.textContent = 'Meta ' + it.meta; m.append(x); }
         body.append(m);
       }
+      const ch = document.createElement('div'); ch.className = 'chips';
+      ch.append(storeChip(storeById(it.store), id => { if (id) it.store = id; else delete it.store; saveInv(); renderInv(); }));
+      body.append(ch);
       body.onclick = async () => {
         const r = await askAction(it.name, curHome().name + ': ' + it.qty + ' unidad' + (it.qty === 1 ? '' : 'es') + (it.meta > 0 ? ', meta ' + it.meta : ''), [
           { label: it.meta > 0 ? 'Cambiar la meta' : 'Fijar una meta', icon: 'i-target', cls: '' },
@@ -840,7 +1006,7 @@
           const n = parseInt(v, 10);
           if (v && v !== DEL && Number.isInteger(n) && n >= 0){ it.meta = n; saveInv(); renderInv(); toast(n ? 'Meta fijada: ' + n : 'Meta quitada'); }
         }
-        else if (r === 1){ addItem(it.name, /^\d+$/.test(key) ? key : ''); toast('Añadido a la lista'); }
+        else if (r === 1){ const ex = addItem(it.name, /^\d+$/.test(key) ? key : ''); if (ex && it.store && !ex.store){ ex.store = it.store; saveList(); renderList(); } toast('Añadido a la lista'); }
         else if (r === 2){
           const v = await askName({ title: 'Cantidad de ' + it.name, value: String(it.qty), ok: 'Guardar', numeric: true });
           const n = parseInt(v, 10); if (v && v !== DEL && n >= 0){ it.qty = n; saveInv(); renderInv(); }
@@ -860,19 +1026,10 @@
   $('#invFilter').addEventListener('input', renderInv);
   $('#homeSel').onchange = e => { $('#invFilter').value = ''; inv.cur = e.target.value; saveInv(); renderInv(); };
   $('#homeNew').onclick = async () => {
-    const n = await askName({ title: 'Nueva casa', text: 'Tendrá su propio inventario, separado de las demás.', ok: 'Crear' });
-    if (n && n !== DEL){ const id = 'h' + uid(); inv.homes.push({ id, name: n }); inv.items[id] = {}; inv.cur = id; saveInv(); renderInv(); }
+    const n = await askName({ title: 'Nueva casa', text: 'Tendrá su propio inventario, separado de las demás.', ok: 'Crear', color: PAL[(5 + inv.homes.length) % PAL.length][1] });
+    if (n && n !== DEL){ const id = 'h' + uid(); inv.homes.push({ id, name: n, color: clr(askName.color, PAL[0][1]) }); inv.items[id] = {}; inv.cur = id; saveInv(); renderInv(); }
   };
-  $('#homeEdit').onclick = async () => {
-    const h = curHome();
-    const v = await askName({ title: 'Casa', value: h.name, ok: 'Guardar', del: inv.homes.length > 1 ? 'Borrar esta casa y su inventario' : '' });
-    if (v === DEL){
-      if (confirm('¿Borrar «' + h.name + '» y todo su inventario?')){
-        const sn = snap(); toast('Casa borrada', () => restore(sn));
-        inv.homes = inv.homes.filter(x => x.id !== h.id); delete inv.items[h.id]; fixInv(); saveInv(); renderInv();
-      }
-    } else if (v){ h.name = v; saveInv(); renderInv(); }
-  };
+  $('#homeEdit').onclick = () => editHome(curHome());
   function invAddByName(name){
     const n = (name || '').trim().replace(/\s+/g, ' '); if (!n) return;
     invAdd('n:' + norm(n), n, 1); $('#invInput').value = ''; renderInv();
@@ -1180,13 +1337,14 @@
     const data = {};
     if (invMode){
       if ($('#scopeAll').checked) data.inventory = inv;
-      else data.home = { name: curHome().name, items: curItems() };
+      else data.home = { name: curHome().name, color: curHome().color, items: curItems() };
     } else {
       if ($('#sendList').checked) data.list = items.filter(i => !i.auto);
       if ($('#sendProd').checked) data.products = known;
       if ($('#sendInv').checked) data.inventory = inv;
     }
     if (!Object.keys(data).length) return toast('Elige qué enviar');
+    if (stores.length && (data.list || data.inventory || data.home)) data.stores = stores;
     const run = ++sendRun;
     const { z, text } = await pack(data);
     if (run !== sendRun) return;
@@ -1226,16 +1384,27 @@
     ]);
     if (r < 0) return;
     const sn = snap();
+    // Tiendas recibidas: se unen por nombre a las mías (nunca se borra ninguna) y se traducen sus identificadores
+    const smap = {};
+    if (Array.isArray(d.stores)) for (const s of d.stores){
+      if (!s || typeof s.id !== 'string' || typeof s.name !== 'string' || !s.name.trim()) continue;
+      let mine = stores.find(x => norm(x.name) === norm(s.name));
+      if (!mine){ mine = { id: stores.some(x => x.id === s.id) ? 's' + uid() : s.id, name: s.name.trim().slice(0, 40), color: clr(s.color, PAL[stores.length % PAL.length][1]) }; stores.push(mine); }
+      smap[s.id] = mine.id;
+    }
+    const remap = o => { if (o && typeof o.store === 'string' && smap[o.store]) o.store = smap[o.store]; else if (o) delete o.store; };
+    if (d.inventory && d.inventory.items) for (const m of Object.values(d.inventory.items)) if (m && typeof m === 'object') for (const it of Object.values(m)) remap(it);
+    if (one) for (const it of Object.values(one.items)) remap(it);
     if (one){
       let mine = inv.homes.find(x => norm(x.name) === norm(one.name));
-      if (!mine){ mine = { id: 'h' + uid(), name: one.name }; inv.homes.push(mine); inv.items[mine.id] = {}; }
+      if (!mine){ mine = { id: 'h' + uid(), name: one.name, color: clr(one.color, PAL[(5 + inv.homes.length) % PAL.length][1]) }; inv.homes.push(mine); inv.items[mine.id] = {}; }
       const clean = {};
-      for (const [k, v] of Object.entries(one.items)) if (v && typeof v.name === 'string') clean[k] = { name: v.name, qty: Math.max(0, +v.qty || 0), meta: Math.max(0, +v.meta || 0) };
+      for (const [k, v] of Object.entries(one.items)) if (v && typeof v.name === 'string'){ clean[k] = { name: v.name, qty: Math.max(0, +v.qty || 0), meta: Math.max(0, +v.meta || 0) }; if (v.store) clean[k].store = v.store; }
       inv.items[mine.id] = r === 1 ? clean : Object.assign(inv.items[mine.id], clean);   // sustituir solo afecta a esa casa
       inv.cur = mine.id;
     }
     if (Array.isArray(d.list)){
-      const inc = d.list.filter(i => i && i.name && !i.auto).map(i => ({ id: uid(), name: String(i.name), qty: Math.max(1, +i.qty || 1), done: !!i.done, code: i.code || '' }));
+      const inc = d.list.filter(i => i && i.name && !i.auto).map(i => { const o = { id: uid(), name: String(i.name), qty: Math.max(1, +i.qty || 1), done: !!i.done, code: i.code || '' }; if (typeof i.store === 'string' && smap[i.store]) o.store = smap[i.store]; return o; });
       if (r === 1) items = items.filter(i => i.auto).concat(inc);
       else for (const i of inc) if (!items.some(x => !x.auto && x.name.toLowerCase() === i.name.toLowerCase())) items.push(i);
     }
@@ -1247,11 +1416,11 @@
       if (r === 1){ inv = d.inventory; fixInv(); }
       else for (const h of d.inventory.homes){
         let mine = inv.homes.find(x => norm(x.name) === norm(h.name));
-        if (!mine){ mine = { id: 'h' + uid(), name: h.name }; inv.homes.push(mine); inv.items[mine.id] = {}; }
+        if (!mine){ mine = { id: 'h' + uid(), name: h.name, color: clr(h.color, PAL[(5 + inv.homes.length) % PAL.length][1]) }; inv.homes.push(mine); inv.items[mine.id] = {}; }
         Object.assign(inv.items[mine.id], (d.inventory.items || {})[h.id] || {});
       }
     }
-    saveList(); saveKnown(); saveInv(); showTab(curTab()); toast('Datos recibidos', () => restore(sn));
+    fixInv(); saveList(); saveKnown(); saveStores(); saveInv(); showTab(curTab()); toast('Datos recibidos', () => restore(sn));
   }
   $('#invShare').onclick = openSendInv;
   $('#invRecv').onclick = () => openScanner('recv');
@@ -1259,6 +1428,7 @@
   $('#mRecv').onclick = () => { menu.close(); openScanner('recv'); };
   $('#btnMore').onclick = () => menu.showModal();
   $('#mClose').onclick = () => menu.close();
+  $('#mColors').onclick = () => { menu.close(); openStores(); };
   $('#mHelp').onclick = () => { menu.close(); $('#dlgHelp').showModal(); };
   $('#helpOk').onclick = () => $('#dlgHelp').close();
   $('#mDb').onclick = () => { menu.close(); $('#dbFile').click(); };
@@ -1277,7 +1447,7 @@
   };
   $('#mBackup').onclick = async () => {
     menu.close();
-    const data = { app: 'lista-compra', v: 2, fecha: new Date().toISOString(), list: items, products: known, inventory: inv };
+    const data = { app: 'lista-compra', v: 2, fecha: new Date().toISOString(), list: items, products: known, inventory: inv, stores };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
     try {
       const file = new File([blob], 'copia-lista-compra.json', { type: 'application/json' });
@@ -1293,8 +1463,8 @@
       const j = JSON.parse(await f.text());
       if (j && j.app === 'lista-compra' && j.products && j.inventory){
         if (!confirm('Esto sustituirá tu lista, tus productos y tus inventarios actuales por los de la copia. ¿Continuar?')) return;
-        items = Array.isArray(j.list) ? j.list : []; known = j.products; inv = j.inventory; fixInv();
-        saveList(); saveKnown(); saveInv(); toast('Copia restaurada');
+        items = Array.isArray(j.list) ? j.list : []; known = j.products; inv = j.inventory; if (Array.isArray(j.stores)) stores = j.stores; fixInv();
+        saveList(); saveKnown(); saveStores(); saveInv(); toast('Copia restaurada');
       } else if (j && typeof j === 'object' && !Array.isArray(j)){
         // archivo simple {código: nombre} (p. ej. exportado antes): se suma a tus productos
         let n = 0; for (const [c, name] of Object.entries(j)) if (/^\d{8,14}$/.test(c) && typeof name === 'string' && name.trim()){ known[c] = name.trim(); n++; }
@@ -1308,7 +1478,7 @@
   /* =====================================================
      BOTÓN ATRÁS DEL MÓVIL: cierra la ventana abierta (o vuelve a Lista) en vez de salir
      ===================================================== */
-  const OVL = ['#dlgName', '#dlgAct', '#dlgMenu', '#dlgHelp', '#dlgSend', '#scanner'].map(x => $(x));
+  const OVL = ['#dlgName', '#dlgAct', '#dlgMenu', '#dlgHelp', '#dlgSend', '#dlgStores', '#scanner'].map(x => $(x));
   let ostack = [], hdepth = 0, ignorePop = 0, syncT = null;
   const isOpen = el => el.tagName === 'DIALOG' ? el.open : el.classList.contains('on');
   function closeOv(el){
@@ -1357,6 +1527,7 @@
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   let t0 = 'list'; try { t0 = localStorage.getItem(LS.tab) || 'list'; } catch {}
+  fixInv(); saveStores(); put(LS.inv, inv);
   syncAuto();
   showTab(t0);
   setTimeout(syncDb, 1500);
